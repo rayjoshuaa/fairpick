@@ -425,6 +425,16 @@ export default function App() {
       : `${pickedCount} of ${names.length} picked this round · ${names.length - pickedCount} still waiting`
   const progressValue =
     names.length === 0 ? 0 : (pickedCount / names.length) * 100
+  const waitingCount = names.length - pickedCount
+  const studentCountText = `${names.length} ${
+    names.length === 1 ? "student" : "students"
+  }`
+  const waitingBadgeText =
+    names.length === 0
+      ? "0 waiting"
+      : waitingCount === 0
+        ? "All done"
+        : `${waitingCount} waiting`
 
   return (
     <TooltipProvider>
@@ -614,11 +624,16 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <section
                   aria-label="Your class list"
-                  className="flex min-h-[420px] flex-col gap-1.5 rounded-xl border p-3 text-left md:min-h-0"
+                  className="flex min-h-[420px] flex-col gap-1.5 rounded-xl border p-4 text-left md:min-h-0"
                 >
-                  <Label className="text-base font-semibold text-foreground">
-                    Your class list
-                  </Label>
+                  <div className="flex items-center justify-between gap-2">
+                    <Label className="text-base font-semibold text-foreground">
+                      Your class list
+                    </Label>
+                    <Badge variant="secondary" className="shrink-0">
+                      {studentCountText}
+                    </Badge>
+                  </div>
                   <p className="text-sm text-muted-foreground [@media(max-height:760px)]:hidden">
                     One name per line. Saved automatically in this browser —
                     no account needed.
@@ -702,41 +717,55 @@ export default function App() {
 
                 <section
                   aria-label="Who's still waiting?"
-                  className="flex flex-col gap-1.5 rounded-xl border p-3 text-left"
+                  className="flex flex-col gap-1.5 rounded-xl border p-4 text-left"
                 >
-                  <Label className="text-base font-semibold text-foreground">
-                    Who&apos;s still waiting?
-                  </Label>
+                  <div className="flex items-center justify-between gap-2">
+                    <Label className="text-base font-semibold text-foreground">
+                      Who&apos;s still waiting?
+                    </Label>
+                    <Badge variant="secondary" className="shrink-0">
+                      {waitingBadgeText}
+                    </Badge>
+                  </div>
                   <p className="text-sm text-muted-foreground [@media(max-height:760px)]:hidden">
                     Names are ticked off once picked this round. When everyone
                     has had a turn, a new round starts automatically.
                   </p>
-                  <div>
-                    {names.length === 0 ? (
-                      <span className="text-sm text-muted-foreground">
-                        No names yet.
-                      </span>
-                    ) : (
-                      <div className="flex flex-wrap gap-1.5">
-                        {names.map((n) =>
-                          picked.includes(n) ? (
-                            <Badge
-                              key={n}
-                              variant="outline"
-                              className="gap-1 text-muted-foreground"
-                            >
-                              <Check className="size-3" />
-                              <span className="line-through">{n}</span>
-                            </Badge>
-                          ) : (
-                            <Badge key={n} variant="secondary">
+                  <Progress
+                    value={progressValue}
+                    className="h-2 w-full shrink-0"
+                    aria-label="Students picked this round"
+                  />
+                  {names.length === 0 ? (
+                    <p className="text-sm text-muted-foreground">
+                      Names will appear here once you add a class list.
+                    </p>
+                  ) : (
+                    <div className="grid grid-cols-2 gap-2 xl:grid-cols-3">
+                      {names.map((n) =>
+                        picked.includes(n) ? (
+                          <Badge
+                            key={n}
+                            variant="outline"
+                            className="h-9 w-full justify-center gap-1 text-muted-foreground"
+                          >
+                            <Check className="size-3 shrink-0" />
+                            <span className="min-w-0 truncate line-through">
                               {n}
-                            </Badge>
-                          )
-                        )}
-                      </div>
-                    )}
-                  </div>
+                            </span>
+                          </Badge>
+                        ) : (
+                          <Badge
+                            key={n}
+                            variant="secondary"
+                            className="h-9 w-full justify-center"
+                          >
+                            <span className="min-w-0 truncate">{n}</span>
+                          </Badge>
+                        )
+                      )}
+                    </div>
+                  )}
                 </section>
               </div>
             </CardContent>
