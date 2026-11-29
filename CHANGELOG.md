@@ -1,5 +1,14 @@
 # Changelog
 
+## v3.2.2 — page scrolling fixed
+
+- Removed a leftover `overflow: hidden` on the page body (carried over
+  from the ClassTimer+ one-screen template). On shorter windows the
+  bottom of the page (class list controls, last waiting tiles, footer)
+  could not be reached; the page now scrolls normally, as intended
+  since v3.1.0.
+- No other changes.
+
 ## v3.2.1 — second row redesign: matched panel headers, waiting board
 
 - Design polish of the second row only (Ray's request); the picker
