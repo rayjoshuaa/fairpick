@@ -1,5 +1,27 @@
 # Changelog
 
+## v3.2.1 — second row redesign: matched panel headers, waiting board
+
+- Design polish of the second row only (Ray's request); the picker
+  section on top is unchanged.
+- Both panels now share one header pattern: the bold section title on
+  the left, a small count badge on the right, the description under
+  the title, and the same padding, so the two panels read as a
+  matched pair.
+- The class list header badge shows the live student count
+  ("16 students"). Everything else in the panel is unchanged.
+- "Who's still waiting?" is now an ordered board instead of loose
+  chips: a header badge with the waiting count ("11 waiting", "All
+  done" when nobody is left), a slim progress bar for the round under
+  the description, and the names as a uniform grid of tiles (2
+  columns, 3 on wide screens), each tile the same height with the
+  name centred. Picked names keep their tick and strikethrough.
+- With no names, the board shows guidance text instead of a blank
+  panel.
+- No behaviour or storage changes: same fairness engine, rounds, spin
+  animation and sounds, keyboard shortcuts, session-only saved lists,
+  and the typed draft and round state still autosave as before.
+
 ## v3.2.0 — rows layout: picker on top, two panels below
 
 - Layout rearranged into rows (Ray's request): the picker is now one
