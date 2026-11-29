@@ -439,7 +439,7 @@ export default function App() {
         </header>
 
         <main className="flex w-full flex-1 justify-center pt-3">
-          <Card className="flex w-[90%] flex-1 flex-col gap-2 py-3">
+          <Card className="flex w-[90%] flex-col gap-2 py-3">
             <CardHeader>
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-col gap-1.5">
@@ -521,9 +521,12 @@ export default function App() {
               </div>
             </CardHeader>
 
-            <CardContent className="grid w-full min-h-0 flex-1 grid-cols-1 gap-4 pt-1 md:grid-cols-[minmax(340px,5fr)_7fr]">
-              {/* Picker column — first on mobile, right column on md+ */}
-              <div className="flex min-h-0 flex-col items-center gap-1 md:col-start-2">
+            <CardContent className="flex w-full flex-col gap-4 pt-1">
+              {/* Row 1 — picker section: one full-width panel, centred */}
+              <section
+                aria-label="Student picker"
+                className="flex flex-col items-center gap-1 rounded-xl border p-3"
+              >
                 <Badge
                   variant="secondary"
                   className="min-w-24 shrink-0 justify-center"
@@ -586,9 +589,120 @@ export default function App() {
 
                 <Separator className="shrink-0" />
 
+                <div className="flex shrink-0 flex-wrap items-center justify-center gap-6 pt-1">
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      id="sound"
+                      checked={soundOn}
+                      onCheckedChange={setSoundOn}
+                    />
+                    <Label htmlFor="sound">Sound</Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Switch
+                      id="animation"
+                      checked={animOn}
+                      onCheckedChange={setAnimOn}
+                    />
+                    <Label htmlFor="animation">Spinning animation</Label>
+                  </div>
+                </div>
+              </section>
+
+              {/* Row 2 — class list (left) and who's still waiting (right)
+                  side by side on md+, stacked on mobile */}
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                <section
+                  aria-label="Your class list"
+                  className="flex min-h-[420px] flex-col gap-1.5 rounded-xl border p-3 text-left md:min-h-0"
+                >
+                  <Label className="text-base font-semibold text-foreground">
+                    Your class list
+                  </Label>
+                  <p className="text-sm text-muted-foreground [@media(max-height:760px)]:hidden">
+                    One name per line. Saved automatically in this browser —
+                    no account needed.
+                  </p>
+                  <Textarea
+                    ref={textareaRef}
+                    value={draft}
+                    onChange={(e) => handleDraftChange(e.target.value)}
+                    placeholder={"Amara\nBen\nChanya\nDavid\n…"}
+                    aria-label="Class list, one name per line"
+                    className="min-h-56 flex-1 resize-none field-sizing-fixed"
+                  />
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <Input
+                      ref={listNameRef}
+                      value={listName}
+                      onChange={(e) => setListName(e.target.value)}
+                      placeholder="List name (e.g. Year 5A)"
+                      aria-label="List name"
+                      className="h-10 min-w-36 flex-1"
+                    />
+                    <Button
+                      variant="secondary"
+                      className="h-10 w-24"
+                      onClick={saveList}
+                    >
+                      Save list
+                    </Button>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <Select
+                      value={selectedList}
+                      onValueChange={setSelectedList}
+                    >
+                      <SelectTrigger
+                        id="saved-lists-select"
+                        aria-label="Saved lists"
+                        className="h-10 min-w-36 flex-1"
+                      >
+                        <SelectValue placeholder="Saved lists…" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {savedLists.map((name) => (
+                          <SelectItem key={name} value={name}>
+                            {name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Button
+                      variant="outline"
+                      className="h-10 w-20"
+                      onClick={loadList}
+                    >
+                      Load
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-10 w-20"
+                      onClick={deleteList}
+                    >
+                      Delete
+                    </Button>
+                  </div>
+                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                    <Button variant="outline" className="h-10" onClick={loadSample}>
+                      Try a sample class
+                    </Button>
+                    <Button
+                      variant="outline"
+                      className="h-10 w-20"
+                      onClick={clearList}
+                    >
+                      Clear
+                    </Button>
+                    <p className="flex h-5 min-w-24 flex-1 items-center overflow-hidden text-sm whitespace-nowrap text-muted-foreground">
+                      {listFeedback || "\u00A0"}
+                    </p>
+                  </div>
+                </section>
+
                 <section
                   aria-label="Who's still waiting?"
-                  className="flex w-full min-h-0 flex-1 flex-col gap-1.5 rounded-xl border p-3 text-left"
+                  className="flex flex-col gap-1.5 rounded-xl border p-3 text-left"
                 >
                   <Label className="text-base font-semibold text-foreground">
                     Who&apos;s still waiting?
@@ -624,117 +738,7 @@ export default function App() {
                     )}
                   </div>
                 </section>
-
-                <Separator className="shrink-0" />
-
-                <div className="flex shrink-0 flex-wrap items-center justify-center gap-6 pt-1">
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      id="sound"
-                      checked={soundOn}
-                      onCheckedChange={setSoundOn}
-                    />
-                    <Label htmlFor="sound">Sound</Label>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Switch
-                      id="animation"
-                      checked={animOn}
-                      onCheckedChange={setAnimOn}
-                    />
-                    <Label htmlFor="animation">Spinning animation</Label>
-                  </div>
-                </div>
               </div>
-
-              {/* Class list panel — second on mobile, left column on md+ */}
-              <section
-                aria-label="Your class list"
-                className="flex min-h-[420px] flex-col gap-1.5 rounded-xl border p-3 text-left md:col-start-1 md:row-start-1 md:min-h-0"
-              >
-                <Label className="text-base font-semibold text-foreground">
-                  Your class list
-                </Label>
-                <p className="text-sm text-muted-foreground [@media(max-height:760px)]:hidden">
-                  One name per line. Saved automatically in this browser —
-                  no account needed.
-                </p>
-                <Textarea
-                  ref={textareaRef}
-                  value={draft}
-                  onChange={(e) => handleDraftChange(e.target.value)}
-                  placeholder={"Amara\nBen\nChanya\nDavid\n…"}
-                  aria-label="Class list, one name per line"
-                  className="min-h-56 flex-1 resize-none field-sizing-fixed"
-                />
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Input
-                    ref={listNameRef}
-                    value={listName}
-                    onChange={(e) => setListName(e.target.value)}
-                    placeholder="List name (e.g. Year 5A)"
-                    aria-label="List name"
-                    className="h-10 min-w-36 flex-1"
-                  />
-                  <Button
-                    variant="secondary"
-                    className="h-10 w-24"
-                    onClick={saveList}
-                  >
-                    Save list
-                  </Button>
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Select
-                    value={selectedList}
-                    onValueChange={setSelectedList}
-                  >
-                    <SelectTrigger
-                      id="saved-lists-select"
-                      aria-label="Saved lists"
-                      className="h-10 min-w-36 flex-1"
-                    >
-                      <SelectValue placeholder="Saved lists…" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {savedLists.map((name) => (
-                        <SelectItem key={name} value={name}>
-                          {name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <Button
-                    variant="outline"
-                    className="h-10 w-20"
-                    onClick={loadList}
-                  >
-                    Load
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="h-10 w-20"
-                    onClick={deleteList}
-                  >
-                    Delete
-                  </Button>
-                </div>
-                <div className="flex shrink-0 flex-wrap items-center gap-2">
-                  <Button variant="outline" className="h-10" onClick={loadSample}>
-                    Try a sample class
-                  </Button>
-                  <Button
-                    variant="outline"
-                    className="h-10 w-20"
-                    onClick={clearList}
-                  >
-                    Clear
-                  </Button>
-                  <p className="flex h-5 min-w-24 flex-1 items-center overflow-hidden text-sm whitespace-nowrap text-muted-foreground">
-                    {listFeedback || "\u00A0"}
-                  </p>
-                </div>
-              </section>
             </CardContent>
 
             <CardFooter className="flex flex-col items-center gap-3">
