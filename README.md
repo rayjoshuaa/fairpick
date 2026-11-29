@@ -1,154 +1,90 @@
-# FairPick — v3.1.0 (shadcn/ui rebuild)
+# FairPick
 
-**The random student picker that's actually fair.**
+**The random student picker that is actually fair.**
+
+### ▶ Open FairPick here: https://fair-pick.pages.dev
+
+![FairPick picking a student from the class list](docs/screenshot.png)
+
+## What is FairPick?
 
 Every teacher knows the moment: the "random" picker lands on the same
-confident kid for the third time while the quiet ones never get a turn.
-FairPick fixes that — it remembers who has been picked, so **nobody gets
-picked twice until everyone has had a turn**. Then a new round begins.
+confident student for the third time, while the quiet ones never get a
+turn.
 
-No sign-up, no ads; the app builds to a fully static site. The class
-list you type and the round state autosave in the browser
-(`localStorage`); named saved lists are kept in memory only and are
-erased when the page is reloaded.
+FairPick fixes that. It is a free student picker for your classroom
+screen that remembers who has already been picked, so **nobody gets
+picked twice until everyone has had a turn**. When the whole class has
+had a turn, a new round begins on its own.
 
-This is the **shadcn/ui rebuild** of FairPick (v3.1.0), following the
-design of ClassTimer+ v2.1.5, the first app in the Teacher Tools family —
-Ray's settled design reference. The previous vanilla build (v2.0.0) still
-lives in `../fairpick/` and is not touched by this project. The fairness
-engine is unchanged, and the draft and round state keep the same
-`localStorage` keys and shapes (`fairpick_draft`, `fairpick_state`), so
-they carry over untouched. One deliberate change since v3.1.0: saved
-lists are **session-only** — the old `fairpick_lists` key is no longer
-read or written, and any lists stored by older versions are removed
-automatically when the app loads.
+It runs in your web browser. Nothing to install, no account to create.
+Type your class list, press Pick, and every student gets a fair chance.
 
-**Icon:** the black & white Teacher Tools icon set lives in `../icons-bw/`.
-FairPick uses the `shuffle` icon as `public/icon.svg` — its favicon only;
-there is no brand mark on the page (same rule as ClassTimer+).
+## How to use it
 
-## Stack
+1. **Open the link** above on the computer connected to your classroom
+   screen.
+2. **Add your class list** in the panel on the left, one name per line.
+   You can type the names or paste them from a document. Not sure yet?
+   Press **Try a sample class** to test it with 16 sample names.
+3. **Press Pick a student** (or the `Space` key). The names spin for a
+   moment and land on one student, shown big on the screen.
+4. **Check "Who's still waiting?"** Picked students are ticked off the
+   board, so you and the class can see whose turn is still coming.
+5. **Keep picking.** FairPick only chooses from students who have not
+   had a turn this round. When everyone is done, a new round starts
+   automatically. Press **New round** any time you want to start over.
 
-- React 19 + Vite 8 + TypeScript
-- Tailwind CSS **v4** (via `@tailwindcss/vite`)
-- shadcn/ui — `radix-nova` style, `neutral` base colour, CSS variables,
-  `lucide` icons (see `components.json`)
-- lucide-react icons
+## Saving your lists
 
-The project was copied from the ClassTimer+ shadcn project (the family's
-template) and extended the standard shadcn way:
+Teaching more than one class? Type a list name (like "Year 5A") and
+press **Save list**. You can switch between your saved lists with the
+Load button during the same visit.
 
-```bash
-npx shadcn@latest add textarea select scroll-area -y
-```
+Saved lists are cleared when you reload or close the page. That is on
+purpose, so class lists are never kept longer than you need them. The
+list you are typing is remembered in your own browser, ready for your
+next lesson.
 
-Note: as with ClassTimer+, the shadcn CLI wrote the generated files into
-a literal `@/` folder in the project root instead of resolving the alias
-to `src/`. The generated component files were moved **verbatim,
-unmodified** into `src/components/ui/`. No component source was
-hand-written or altered.
+## Things teachers like about it
 
-## shadcn/ui components used
+- **Truly fair:** every student gets a turn before anyone gets a second
+  one, so quiet students are included too
+- **Big, clear picked name** the whole class can see, with a fun
+  spinning reveal and a soft chime
+- **The waiting board** shows who is still to come, ticked off one by
+  one
+- **Sound and spinning can be switched off** if your class prefers it
+  calm
+- **Full screen button** for the projector or smart board
+- **Works on any device** with a web browser: Windows, Mac, Chromebook,
+  iPad, smart boards and TVs
 
-Every UI element in the app is one of these official components from
-`src/components/ui/`:
+## Keyboard shortcuts
 
-- **Button** — Pick a student, New round, Save list, Load, Delete,
-  Try a sample class, Clear, fullscreen, how-to trigger, footer
-  portfolio link (`asChild`)
-- **Card** (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
-  `CardFooter`) — the picker panel and its sections
-- **Badge** — "Teacher Tools" eyebrow, the Round indicator, and the
-  name chips (picked names use the `outline` variant with a tick icon
-  and strikethrough; waiting names use `secondary`)
-- **Textarea** — the class list, one name per line
-- **Input** — the list name field
-- **Select** (`SelectTrigger`, `SelectValue`, `SelectContent`,
-  `SelectItem`) — the saved-lists chooser
-- **Label** — Your class list, Who's still waiting?, and both switches
-- **Switch** — Sound (default on), Spinning animation (default on)
-- **Dialog** (`DialogTrigger`, `DialogContent`, `DialogHeader`,
-  `DialogTitle`, `DialogDescription`) — How to use
-- **Tooltip** (`TooltipProvider`, `Tooltip`, `TooltipTrigger`,
-  `TooltipContent`) — fullscreen button tooltip
-- **Kbd** — keyboard shortcuts in the footer and the How to use dialog
-- **Separator** — section dividers inside the card
-- **Progress** — how much of the round is done
-  ("7 of 24 picked · 17 still waiting")
-- **ScrollArea** — installed with the set but not used in the layout;
-  the name chips flow naturally inside their panel and the page scrolls
-  when it needs to (Ray lifted the no-scroll rule for FairPick in
-  v3.1.0)
+| Key | What it does |
+| --- | --- |
+| `Space` | Pick a student |
+| `N` | New round |
+| `F` | Full screen |
 
-Layout is Tailwind utility classes only, mirroring ClassTimer+ v2.1.5:
-section titles are bold like titles, buttons whose labels could change
-have fixed widths, and feedback text sits in reserved-height lines so
-state changes never move the layout. Since v3.1.0 the content is a
-two-column grid on desktop — the class list is a full-height panel on
-the left (its textarea has a generous minimum height and grows with
-the card), and the picker sits in a column on the right; on mobile the
-picker stacks above the class list. The page shell is `min-h-svh` and
-scrolls naturally when content needs more room, on mobile and desktop
-alike, so nothing overlaps at phone width. There is no custom colour
-palette and no glassmorphism: `src/index.css` is the file generated by
-`shadcn init` (shadcn theme tokens, Geist font as shipped by the
-preset), plus the small `land` keyframe animation the vanilla app used
-for the picked name's landing pop (disabled under
-`prefers-reduced-motion`).
+## Ideas for your classroom
 
-## Features (carried over from v2.0.0)
+- Choosing who answers a question
+- Picking helpers, leaders and presenters
+- Setting the order for presentations or show and tell
+- Reading turns and sharing time
+- Any moment where "pick me!" needs a fair answer
 
-- **Fairness engine** — picks only from students who haven't had a turn
-  this round; when everyone has been picked, a new round starts
-  automatically; the New round button resets the round counter to 1
-- **Name-spin reveal** — names shuffle for about a second and land with
-  the two-note chime (659.25 / 880 Hz), skipped under
-  `prefers-reduced-motion` or when the Spinning animation switch is off;
-  spin ticks and the chime honour the Sound switch; the AudioContext is
-  created/resumed inside the Pick gesture
-- **See who's still waiting** — every name as a chip, ticked off with a
-  tick and strikethrough once picked (never colour alone)
-- **Class list editor** — one name per line, trimmed, blanks dropped,
-  duplicates removed case-insensitively; the draft is saved automatically
-- **Named saved lists** — save, load and delete lists (Year 5A, Year 6B…)
-  during a visit; saved lists are kept in memory only and are erased
-  when the page is reloaded (the typed draft still autosaves); Try a
-  sample class loads 16 names
-- **Feedback instead of silence** — picking with no names, saving
-  without a list name, or loading/deleting with nothing chosen explains
-  itself in a reserved feedback line and focuses the field that needs
-  attention
-- **Keyboard** — `Space` pick a student (not while typing in a field,
-  and never double-firing from a focused button), `N` new round,
-  `F` fullscreen
-- **Tab title** — "Teacher Tools: FairPick"; after a pick,
-  "FairPick | \<name\>"
-- Screen-reader `aria-live` announcements on picks, round changes and
-  list actions only (never during the spin)
-- Fullscreen button (hidden when the browser has no fullscreen API) and
-  a How to use dialog; footer "© 2026 Ray Joshua. All rights reserved."
-  linking to the portfolio
+## Good to know
 
-## Run and build
+- **Free to use** for any teacher, school or classroom
+- **No sign-up,** no downloads, no ads
+- **No student data is collected.** Names stay in your own browser and
+  are never sent anywhere
 
-```bash
-npm install
-npm run dev      # local development
-npm run build    # type-check (tsc -b) + production build into dist/
-npm run preview  # preview the production build
-```
+---
 
-## Cloudflare Pages settings (not deployed yet)
-
-- Framework preset: **Vite**
-- Build command: `npm run build`
-- Build output directory: `dist`
-- No environment variables or server functions are needed — the output is
-  fully static.
-- Note: v2.0.0 was a single static file served from the repository root;
-  when this rebuild is deployed to the existing `fair-pick` Pages
-  project, its build settings must change to the ones above.
-
-## Version
-
-v3.1.0 — see `CHANGELOG.md`.
+Made by **Ray Joshua**, an ICT and Robotics teacher in Bangkok, as part
+of a set of free Teacher Tools.
+More about the maker: https://rayjoshuaa-portfolio.pages.dev

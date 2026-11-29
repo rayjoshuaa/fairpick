@@ -1,5 +1,13 @@
 # Changelog
 
+## Documentation — 2026-11-29
+
+- README.md is now a teacher-facing guide: what FairPick is, the live
+  link, a screenshot of the app (docs/screenshot.png) and step-by-step
+  how-to instructions written for teachers, not developers.
+- The technical build notes moved to docs/DEVELOPMENT.md.
+- No app changes; still v3.1.0.
+
 ## v3.1.0 — two-column layout, session-only saved lists
 
 - Layout redesigned: on desktop the class list is now a full-height
