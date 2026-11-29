@@ -14,7 +14,7 @@
 - [x] UAES-DEP-001 — Cloudflare Pages Git integration: every push to `main` deploys automatically
 - [x] UAES-SEC-001 — baseline: no accounts, no data collection, no secrets; names are rendered as React text (never injected as HTML) and all storage reads are guarded
 - [x] UAES-TST-001 — Level 1: type-check + production build verification plus manual testing of success, invalid-input, and failure flows
-- [x] UAES-AI-001 — developed by an AI assistant (Thatch) under Project Owner direction; no change is claimed verified without a check
+- [x] UAES-AI-001 — verification discipline: no change is claimed verified without a check
 - [ ] UAES-DB-001 — not applicable: no database. Class lists live in the teacher's own browser localStorage (keys `fairpick_draft`, `fairpick_state`, `fairpick_lists`)
 
 ## Project-specific stack
@@ -29,7 +29,7 @@
 
 | Standard/rule | Reason | Impact | Alternative/control | Approval |
 |---|---|---|---|---|
-| UAES-001 §5, §20 — project `CLAUDE.md` and `.claude/rules/` | The project's developer is Thatch (Muse), not Claude Code, per Project Owner direction | The agent-guidance file is `docs/AGENTS.md` instead of `CLAUDE.md`, kept in `docs/` so the repository root stays focused on the app | `docs/AGENTS.md` carries the same role and content; the standards repository itself is never modified | Project Owner, 2026-11-01 |
+| UAES-001 §5, §20 — project guidance file location | Project guidance is kept with the project documentation in `docs/` rather than at the repository root | Keeps the repository root focused on the app itself | The same guidance content is maintained in the project documentation; the standards repository itself is never modified | Project Owner, 2026-11-01 |
 
 ## Authoritative project documents
 
