@@ -1,6 +1,6 @@
 # FairPick — Development Notes
 
-Technical notes for FairPick (v3.2.0, shadcn/ui rebuild). The public
+Technical notes for FairPick (v3.2.1, shadcn/ui rebuild). The public
 README.md is a teacher-facing guide; this file keeps the build details.
 
 FairPick follows the design of ClassTimer+ v2.1.5, the first app in the
@@ -43,9 +43,12 @@ Every UI element in the app is one of these official components from
   portfolio link (`asChild`)
 - **Card** (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`,
   `CardFooter`) — the picker panel and its sections
-- **Badge** — "Teacher Tools" eyebrow, the Round indicator, and the
-  name chips (picked names use the `outline` variant with a tick icon
-  and strikethrough; waiting names use `secondary`)
+- **Badge** — "Teacher Tools" eyebrow, the Round indicator, the
+  panel count badges (student count on the class list panel, waiting
+  count on the waiting panel), and the waiting board tiles: Badge
+  stretched to fill its grid cell (picked names use the `outline`
+  variant with a tick icon and strikethrough; waiting names use
+  `secondary`)
 - **Textarea** — the class list, one name per line
 - **Input** — the list name field
 - **Select** (`SelectTrigger`, `SelectValue`, `SelectContent`,
@@ -59,9 +62,10 @@ Every UI element in the app is one of these official components from
 - **Kbd** — keyboard shortcuts in the footer and the How to use dialog
 - **Separator** — section dividers inside the card
 - **Progress** — how much of the round is done
-  ("7 of 24 picked · 17 still waiting")
+  ("7 of 24 picked · 17 still waiting"); shown in the picker section
+  and again as a slim bar in the waiting panel
 - **ScrollArea** — installed with the set but not used in the layout;
-  the name chips flow naturally inside their panel and the page scrolls
+  the name tiles flow naturally inside their panel and the page scrolls
   when it needs to (Ray lifted the no-scroll rule for FairPick in
   v3.1.0)
 
@@ -76,6 +80,12 @@ class list panel (its textarea has a generous minimum height and grows
 with the panel) and the "Who's still waiting?" panel sit side by side
 in a two-column grid on desktop; on mobile everything stacks in order
 — picker, class list, waiting panel. The card sizes to its content.
+Since v3.2.1 the two panels share one header pattern (bold title, a
+small count badge on the right, description under the title, same
+padding), and the waiting names form an ordered board: a uniform
+grid of Badge tiles (2 columns, 3 on wide screens) under a slim
+progress bar, with guidance text instead of a blank panel when the
+list is empty.
 The page shell is `min-h-svh` and
 scrolls naturally when content needs more room, on mobile and desktop
 alike, so nothing overlaps at phone width. There is no custom colour
@@ -95,8 +105,9 @@ for the picked name's landing pop (disabled under
   `prefers-reduced-motion` or when the Spinning animation switch is off;
   spin ticks and the chime honour the Sound switch; the AudioContext is
   created/resumed inside the Pick gesture
-- **See who's still waiting** — every name as a chip, ticked off with a
-  tick and strikethrough once picked (never colour alone)
+- **See who's still waiting** — every name as a tile on the waiting
+  board, ticked off with a tick and strikethrough once picked (never
+  colour alone)
 - **Class list editor** — one name per line, trimmed, blanks dropped,
   duplicates removed case-insensitively; the draft is saved automatically
 - **Named saved lists** — save, load and delete lists (Year 5A, Year 6B…)
@@ -143,4 +154,4 @@ npm run preview  # preview the production build
 
 ## Version
 
-v3.2.0 — see `CHANGELOG.md`.
+v3.2.1 — see `CHANGELOG.md`.
