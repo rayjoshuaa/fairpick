@@ -1,5 +1,20 @@
 # Changelog
 
+## v3.2.0 — rows layout: picker on top, two panels below
+
+- Layout rearranged into rows (Ray's request): the picker is now one
+  full-width section at the top with everything centred — round badge,
+  picked name, progress, Pick/New round and the sound/animation
+  switches below the buttons.
+- Below it, the class list panel and the "Who's still waiting?" panel
+  sit side by side on desktop; on mobile everything stacks in order —
+  picker first, class list second, waiting panel third.
+- The page scrolls naturally when content needs more room, and the
+  card sizes to its content instead of filling the screen height.
+- No behaviour or storage changes: same fairness engine, rounds, spin
+  animation and sounds, keyboard shortcuts, session-only saved lists,
+  and the typed draft and round state still autosave as before.
+
 ## Documentation — 2026-11-29
 
 - README.md is now a teacher-facing guide: what FairPick is, the live
