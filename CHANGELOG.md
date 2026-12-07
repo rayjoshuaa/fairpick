@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.2.3 — card title removed
+
+- Removed the title block at the top-left of the card (Ray's request,
+  applied to all apps): the app name above the card already says it.
+  The how-to and fullscreen buttons stay at the top-right.
+- No other changes.
+
 ## v3.2.2 — page scrolling fixed
 
 - Removed a leftover `overflow: hidden` on the page body (carried over
