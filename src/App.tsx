@@ -6,10 +6,8 @@ import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardFooter,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import {
   Dialog,
@@ -451,14 +449,7 @@ export default function App() {
         <main className="flex w-full flex-1 justify-center pt-3">
           <Card className="flex w-[90%] flex-col gap-2 py-3">
             <CardHeader>
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex flex-col gap-1.5">
-                  <CardTitle>Student picker</CardTitle>
-                  <CardDescription className="[@media(max-height:720px)]:hidden">
-                    Press Pick a student — FairPick only chooses from students
-                    who haven&apos;t had a turn this round.
-                  </CardDescription>
-                </div>
+              <div className="flex items-start justify-end gap-4">
                 <div className="flex items-center gap-2">
                   <Dialog>
                     <DialogTrigger asChild>
