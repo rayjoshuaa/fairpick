@@ -1,5 +1,19 @@
 # Changelog
 
+## v3.2.5 — standard spacing pass
+
+- Spacing aligned to the family standard (Ray, 2026-12-09): the two
+  header icon buttons, the saved-list Load/Delete buttons, and the
+  sample-class/Clear buttons now sit 12px apart (gap-3, the standard
+  for buttons in one group); the save row uses the same 12px control
+  gap. Both panels now use one consistent 8px (gap-2) title-to-content
+  spacing instead of 6px. The separator above the Sound/Spinning
+  switches is now symmetric — 4px of space above and below the line
+  (the switches row's extra top padding is gone).
+- Class-only changes: no behaviour, storage, or layout-structure
+  changes. Verified in the rendered page (bounding boxes) at 1280 and
+  1536 widths, with no horizontal overflow.
+
 ## v3.2.4 — modals for decisions, toasts for alerts
 
 - Clear list and deleting a saved list now ask first in a shadcn
