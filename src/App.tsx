@@ -1,6 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from "react"
 import { Check, Dices, Info, Maximize, RotateCcw } from "lucide-react"
+import { toast } from "sonner"
 
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -29,6 +40,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
+import { Toaster } from "@/components/ui/sonner"
 import { Switch } from "@/components/ui/switch"
 import { Textarea } from "@/components/ui/textarea"
 import {
@@ -126,9 +138,9 @@ export default function App() {
   const [displayName, setDisplayName] = useState<string | null>(null)
   const [landedKey, setLandedKey] = useState(0)
   const [picking, setPicking] = useState(false)
-  const [feedback, setFeedback] = useState("")
-  const [listFeedback, setListFeedback] = useState("")
   const [srStatus, setSrStatus] = useState("")
+  const [clearOpen, setClearOpen] = useState(false)
+  const [deleteOpen, setDeleteOpen] = useState(false)
   const [listName, setListName] = useState("")
   const [selectedList, setSelectedList] = useState("")
   // Session-only saved lists: list name -> raw list text, in memory only.
@@ -236,7 +248,6 @@ export default function App() {
     setPickedRaw([])
     setRound(1)
     setDisplayName(null)
-    setFeedback("")
     document.title = BASE_TITLE
     setSrStatus("New round started")
   }
@@ -245,12 +256,11 @@ export default function App() {
     const currentNames = parseNames(draft)
     if (pickingRef.current) return
     if (currentNames.length === 0) {
-      setFeedback("Add your class list first — paste names in the class list panel")
+      toast.warning("Add your class list first.", { duration: 8000 })
       setSrStatus("Add your class list first")
       textareaRef.current?.focus()
       return
     }
-    setFeedback("")
     warmAudio()
     let basePicked = pickedRaw.filter((p) => currentNames.includes(p))
     let pool = currentNames.filter((n) => !basePicked.includes(n))
@@ -354,26 +364,26 @@ export default function App() {
   const saveList = () => {
     const name = listName.trim()
     if (!name) {
-      setListFeedback("Give the list a name first, then press Save list")
+      toast.warning("Give the list a name first.", { duration: 8000 })
       setSrStatus("Give the list a name first")
       listNameRef.current?.focus()
       return
     }
     if (names.length === 0) {
-      setListFeedback("Add some names first, then save the list")
+      toast.warning("Add some names first.", { duration: 8000 })
       textareaRef.current?.focus()
       return
     }
     setLists((prev) => ({ ...prev, [name]: draft }))
     setSelectedList(name)
-    setListFeedback("List saved — kept only until you reload this page.")
+    toast("List saved.", { duration: 3500 })
     setSrStatus(`List saved: ${name}`)
   }
 
   const loadList = () => {
     const name = selectedList
     if (!name) {
-      setListFeedback("Choose a saved list first")
+      toast.warning("Choose a saved list first.", { duration: 8000 })
       focusSavedLists()
       return
     }
@@ -382,39 +392,47 @@ export default function App() {
       setDraft(text)
       setListName(name)
       newRound()
-      setListFeedback(`Loaded “${name}” — ${parseNames(text).length} names`)
+      toast("List loaded.", { duration: 3500 })
       setSrStatus(`List loaded: ${name}`)
     }
   }
 
   const deleteList = () => {
-    const name = selectedList
-    if (!name) {
-      setListFeedback("Choose a saved list first")
+    if (!selectedList) {
+      toast.warning("Choose a saved list first.", { duration: 8000 })
       focusSavedLists()
       return
     }
+    setDeleteOpen(true)
+  }
+
+  const confirmDeleteList = () => {
+    const name = selectedList
     setLists((prev) => {
       const next = { ...prev }
       delete next[name]
       return next
     })
     setSelectedList("")
-    setListFeedback(`Deleted “${name}”`)
+    toast(`${name} deleted.`, { duration: 3500 })
     setSrStatus(`List deleted: ${name}`)
   }
 
   const loadSample = () => {
     setDraft(SAMPLE_NAMES.join("\n"))
     newRound()
-    setListFeedback("Sample class loaded — 16 names")
+    toast("Sample class loaded.", { duration: 3500 })
     setSrStatus("Sample class loaded, 16 names")
   }
 
   const clearList = () => {
+    setClearOpen(true)
+  }
+
+  const confirmClearList = () => {
     setDraft("")
     newRound()
-    setListFeedback("List cleared")
+    toast("List cleared.", { duration: 3500 })
   }
 
   const progressText =
@@ -581,9 +599,6 @@ export default function App() {
                   </Button>
                 </div>
 
-                <p className="flex h-5 w-full shrink-0 items-center justify-center overflow-hidden text-center text-sm whitespace-nowrap text-muted-foreground">
-                  {feedback || "\u00A0"}
-                </p>
                 <div className="sr-only" aria-live="polite">
                   {srStatus}
                 </div>
@@ -700,9 +715,6 @@ export default function App() {
                     >
                       Clear
                     </Button>
-                    <p className="flex h-5 min-w-24 flex-1 items-center overflow-hidden text-sm whitespace-nowrap text-muted-foreground">
-                      {listFeedback || "\u00A0"}
-                    </p>
                   </div>
                 </section>
 
@@ -796,6 +808,51 @@ export default function App() {
           . All rights reserved.
         </footer>
       </div>
+
+      <AlertDialog open={clearOpen} onOpenChange={setClearOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Clear the class list?</AlertDialogTitle>
+            <AlertDialogDescription>
+              This clears the names and the picks for this round. Saved
+              lists stay.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={confirmClearList}
+            >
+              Clear list
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={deleteOpen} onOpenChange={setDeleteOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>
+              Delete the saved list “{selectedList}”?
+            </AlertDialogTitle>
+            <AlertDialogDescription>
+              This removes the list from your saved lists for this visit.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              onClick={confirmDeleteList}
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <Toaster position="bottom-right" />
     </TooltipProvider>
   )
 }
