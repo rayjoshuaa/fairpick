@@ -468,7 +468,7 @@ export default function App() {
           <Card className="flex w-[90%] flex-col gap-2 py-3">
             <CardHeader>
               <div className="flex items-start justify-end gap-4">
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                   <Dialog>
                     <DialogTrigger asChild>
                       <Button
@@ -605,7 +605,7 @@ export default function App() {
 
                 <Separator className="shrink-0" />
 
-                <div className="flex shrink-0 flex-wrap items-center justify-center gap-6 pt-1">
+                <div className="flex shrink-0 flex-wrap items-center justify-center gap-6">
                   <div className="flex items-center gap-2">
                     <Switch
                       id="sound"
@@ -630,7 +630,7 @@ export default function App() {
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <section
                   aria-label="Your class list"
-                  className="flex min-h-[420px] flex-col gap-1.5 rounded-xl border p-4 text-left md:min-h-0"
+                  className="flex min-h-[420px] flex-col gap-2 rounded-xl border p-4 text-left md:min-h-0"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Label className="text-base font-semibold text-foreground">
@@ -652,7 +652,7 @@ export default function App() {
                     aria-label="Class list, one name per line"
                     className="min-h-56 flex-1 resize-none field-sizing-fixed"
                   />
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div className="flex shrink-0 flex-wrap items-center gap-3">
                     <Input
                       ref={listNameRef}
                       value={listName}
@@ -669,7 +669,7 @@ export default function App() {
                       Save list
                     </Button>
                   </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div className="flex shrink-0 flex-wrap items-center gap-3">
                     <Select
                       value={selectedList}
                       onValueChange={setSelectedList}
@@ -704,7 +704,7 @@ export default function App() {
                       Delete
                     </Button>
                   </div>
-                  <div className="flex shrink-0 flex-wrap items-center gap-2">
+                  <div className="flex shrink-0 flex-wrap items-center gap-3">
                     <Button variant="outline" className="h-10" onClick={loadSample}>
                       Try a sample class
                     </Button>
@@ -720,7 +720,7 @@ export default function App() {
 
                 <section
                   aria-label="Who's still waiting?"
-                  className="flex flex-col gap-1.5 rounded-xl border p-4 text-left"
+                  className="flex flex-col gap-2 rounded-xl border p-4 text-left"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <Label className="text-base font-semibold text-foreground">
