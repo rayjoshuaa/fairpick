@@ -1,6 +1,6 @@
 # FairPick — Development Notes
 
-Technical notes for FairPick (v3.2.1, shadcn/ui rebuild). The public
+Technical notes for FairPick (v3.2.4, shadcn/ui rebuild). The public
 README.md is a teacher-facing guide; this file keeps the build details.
 
 FairPick follows the design of ClassTimer+ v2.1.5, the first app in the
@@ -57,6 +57,12 @@ Every UI element in the app is one of these official components from
 - **Switch** — Sound (default on), Spinning animation (default on)
 - **Dialog** (`DialogTrigger`, `DialogContent`, `DialogHeader`,
   `DialogTitle`, `DialogDescription`) — How to use
+- **AlertDialog** — decision modals: Clear list and Delete saved list
+  ask first (Cancel / destructive action button); nothing destructive
+  happens without the confirm (Ray's family rule, 2026-12-09)
+- **Sonner** (`Toaster` mounted at the app root,
+  `position="bottom-right"`) — all feedback is a toast that disappears
+  on its own; info toasts ~3.5s, warnings ~8s
 - **Tooltip** (`TooltipProvider`, `Tooltip`, `TooltipTrigger`,
   `TooltipContent`) — fullscreen button tooltip
 - **Kbd** — keyboard shortcuts in the footer and the How to use dialog
@@ -70,9 +76,10 @@ Every UI element in the app is one of these official components from
   v3.1.0)
 
 Layout is Tailwind utility classes only, mirroring ClassTimer+ v2.1.5:
-section titles are bold like titles, buttons whose labels could change
-have fixed widths, and feedback text sits in reserved-height lines so
-state changes never move the layout. Since v3.2.0 the content is a
+section titles are bold like titles, and buttons whose labels could
+change have fixed widths. Since v3.2.4 feedback is Sonner toasts
+(bottom-right, disappearing) instead of reserved-height lines, and
+decisions (clear, delete) use AlertDialog modals. Since v3.2.0 the content is a
 rows layout: the picker is one full-width panel at the top with its
 content centred (round badge, picked name, progress, Pick/New round,
 and the sound/animation switches below the buttons), and below it the
@@ -121,8 +128,11 @@ for the picked name's landing pop (disabled under
   stored by older versions are removed automatically when the app loads
 - **Feedback instead of silence** — picking with no names, saving
   without a list name, or loading/deleting with nothing chosen explains
-  itself in a reserved feedback line and focuses the field that needs
-  attention
+  itself in a Sonner toast (warning, ~8s) and focuses the field that
+  needs attention; successful list actions confirm with a short toast
+  ("List saved.", "List loaded.", "Sample class loaded.",
+  "List cleared."). Clear list and Delete saved list are decisions, so
+  they open an AlertDialog first and only run on confirm
 - **Keyboard** — `Space` pick a student (not while typing in a field,
   and never double-firing from a focused button), `N` new round,
   `F` fullscreen
@@ -154,4 +164,4 @@ npm run preview  # preview the production build
 
 ## Version
 
-v3.2.1 — see `CHANGELOG.md`.
+v3.2.4 — see `CHANGELOG.md`.

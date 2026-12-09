@@ -1,5 +1,21 @@
 # Changelog
 
+## v3.2.4 — modals for decisions, toasts for alerts
+
+- Clear list and deleting a saved list now ask first in a shadcn
+  AlertDialog (Cancel / Clear list, Cancel / Delete) — Ray's family
+  rule for all apps (2026-12-09). Nothing is cleared or deleted until
+  the action button is pressed.
+- All feedback messages are now Sonner toasts in the bottom-right
+  corner that disappear on their own ("List saved.", "List loaded.",
+  "Sample class loaded.", "List cleared."); problems (no list name,
+  no names, no list chosen) show as warning toasts that stay longer.
+  The reserved visible feedback lines are gone; screen-reader
+  announcements are unchanged.
+- No behaviour or storage changes: same fairness engine, rounds, spin
+  animation and sounds, keyboard shortcuts, session-only saved lists,
+  and the typed draft and round state still autosave as before.
+
 ## v3.2.3 — card title removed
 
 - Removed the title block at the top-left of the card (Ray's request,
